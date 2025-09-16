@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MicroPlastics Monitor — Dashboard</title>
+    
+    <!-- Google Fonts - Inter & Lexend -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d'
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                        lexend: ['Lexend', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '22': '5.5rem'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 font-inter text-slate-900 overflow-x-hidden">
+    <!-- Sidebar Navigation -->
+    <div class="fixed left-0 top-0 z-50 h-full w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
+        <!-- Logo Section -->
+        <div class="px-6 py-6 border-b border-slate-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-lexend font-bold text-slate-900">MicroPlastics</h1>
+                    <p class="text-xs text-slate-500 font-medium">Monitor</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="px-4 py-6 space-y-2">
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-700 rounded-xl bg-slate-100 border border-slate-200" id="nav-overview">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"></path>
+                </svg>
+                <span class="font-medium">Overview</span>
+            </a>
+            
+            <a href="analysis.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span class="font-medium">Analysis</span>
+            </a>
+            
+            <a href="glossary.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span class="font-medium">Glossary</span>
+            </a>
+        </nav>
+
+        <!-- Status Indicator -->
+        <div class="absolute bottom-6 left-4 right-4">
+            <div class="bg-green-50 border border-green-200 rounded-xl p-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                    <div>
+                        <p class="text-sm font-medium text-green-900">System Active</p>
+                        <p class="text-xs text-green-700">Last update: 2 min ago</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-30">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden p-2 rounded-lg hover:bg-slate-100" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Dashboard Overview</h2>
+                        <p class="text-sm text-slate-500">Real-time microplastics monitoring</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    
+                    <!-- Export Button -->
+                    <button class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium text-sm" id="exportBtn">
+                        Export Data
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="p-6">
+            <!-- Key Metrics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Total Concentration Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900" id="totalConcentration">342.7</p>
+                            <p class="text-sm text-slate-500">particles/L</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Avg Concentration</span>
+                        <span class="text-xs text-orange-600 bg-orange-100 px-2 py-1 rounded-full">+18%</span>
+                    </div>
+                </div>
+
+                <!-- Average Size Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900" id="avgSize">156.3</p>
+                            <p class="text-sm text-slate-500">μm avg</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Particle Size</span>
+                        <span class="text-xs text-red-600 bg-red-100 px-2 py-1 rounded-full">-7%</span>
+                    </div>
+                </div>
+
+                <!-- PE Percentage Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900" id="pePercentage">28.4</p>
+                            <p class="text-sm text-slate-500">% PE</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Polyethylene</span>
+                        <span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">+2%</span>
+                    </div>
+                </div>
+
+                <!-- Active Alerts Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900" id="activeAlerts">7</p>
+                            <p class="text-sm text-slate-500">active</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">System Alerts</span>
+                        <span class="text-xs text-red-600 bg-red-100 px-2 py-1 rounded-full">Critical</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Concentration Trends Chart -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Concentration Trends</h3>
+                            <p class="text-sm text-slate-500">Real-time monitoring data</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                            <span class="text-xs text-slate-600">Live</span>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="concentrationChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Size Distribution Chart -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Size Distribution</h3>
+                            <p class="text-sm text-slate-500">Particle size analysis</p>
+                        </div>
+                        <select class="px-3 py-1 bg-slate-100 border border-slate-200 rounded-lg text-xs">
+                            <option>All Polymers</option>
+                            <option>PE Only</option>
+                            <option>PP Only</option>
+                        </select>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="sizeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Polymer Breakdown and Location Map -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Polymer Breakdown -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Polymer Breakdown</h3>
+                        <button class="text-sm text-primary-600 hover:text-primary-700">View Details</button>
+                    </div>
+                    <div class="h-64 mb-4">
+                        <canvas id="polymerChart"></canvas>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">PE</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">28.4%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">PP</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">22.1%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">PET</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">16.7%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">PS</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">12.3%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">PVC</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">8.9%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-gray-500 rounded-full"></div>
+                                <span class="text-sm text-slate-700">Others</span>
+                            </div>
+                            <span class="text-sm font-medium text-slate-900">11.6%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sample Locations Map -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Sample Locations</h3>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-slate-600">Updated 5 min ago</span>
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        </div>
+                    </div>
+                    <div class="h-64 bg-slate-100 rounded-xl flex items-center justify-center">
+                        <div class="text-center">
+                            <svg class="w-12 h-12 text-slate-400 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <p class="text-sm text-slate-500">Interactive map loading...</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between text-sm">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <span class="text-slate-600">Normal (7)</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                                <span class="text-slate-600">Elevated (3)</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <span class="text-slate-600">Critical (1)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts and Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Active Alerts -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Active Alerts</h3>
+                        <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full">7 Active</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                            <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-red-900">Critical PE Concentration</p>
+                                <p class="text-xs text-red-700">Mumbai Marine Drive • 567 particles/L • Exceeds WHO guidelines</p>
+                                <p class="text-xs text-red-600 mt-1">3 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-red-50 border border-red-200 rounded-lg">
+                            <div class="w-2 h-2 bg-red-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-red-900">Microfiber Surge</p>
+                                <p class="text-xs text-red-700">Textile origin particles • Ganga Delta • 423 fibers/L</p>
+                                <p class="text-xs text-red-600 mt-1">8 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-orange-50 border border-orange-200 rounded-lg">
+                            <div class="w-2 h-2 bg-orange-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-orange-900">Sensor Drift Detected</p>
+                                <p class="text-xs text-orange-700">Station CHN-04 • Calibration drift 12% • Requires maintenance</p>
+                                <p class="text-xs text-orange-600 mt-1">22 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-yellow-900">Unusual Size Distribution</p>
+                                <p class="text-xs text-yellow-700">Kolkata Port • Predominant <20μm particles</p>
+                                <p class="text-xs text-yellow-600 mt-1">35 minutes ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Recent Activity</h3>
+                        <button class="text-sm text-primary-600 hover:text-primary-700">View All</button>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">Sample Analysis Complete</p>
+                                <p class="text-xs text-slate-600">Mumbai-03 • 245 particles detected</p>
+                                <p class="text-xs text-slate-500">3 minutes ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">Data Export Completed</p>
+                                <p class="text-xs text-slate-600">Weekly report • 2.4MB file</p>
+                                <p class="text-xs text-slate-500">1 hour ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-slate-900">System Calibration</p>
+                                <p class="text-xs text-slate-600">Station 05 • Auto-calibration successful</p>
+                                <p class="text-xs text-slate-500">2 hours ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 lg:ml-64">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">MicroPlastics Dashboard</h3>
+            </div>
+            <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                Advancing microplastics research through comprehensive monitoring, analysis, and education for a cleaner future.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors">← Dashboard</a>
+                <a href="analysis.html" class="hover:text-white transition-colors">Analysis</a>
+                <a href="glossary.html" class="hover:text-white transition-colors">Glossary</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        // Close sidebar when clicking overlay
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Initialize charts with improved styling
+        function initializeCharts() {
+            // Set default Chart.js options for modern styling
+            Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+            Chart.defaults.color = '#64748b';
+            Chart.defaults.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+            Chart.defaults.borderColor = '#e2e8f0';
+
+            // Concentration Chart - Updated with realistic coastal monitoring data
+            const concentrationCtx = document.getElementById('concentrationChart').getContext('2d');
+            new Chart(concentrationCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Microplastics Concentration',
+                        data: [187, 234, 312, 289, 356, 423, 467, 398, 345, 378, 298, 267],
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 6,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Particles per Liter'
+                            }
+                        }
+                    },
+                    elements: {
+                        point: {
+                            hoverRadius: 8
+                        }
+                    }
+                }
+            });
+
+            // Size Distribution Chart - Updated with research-based size distributions
+            const sizeCtx = document.getElementById('sizeChart').getContext('2d');
+            new Chart(sizeCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['<50μm', '50-100μm', '100-250μm', '250-500μm', '500μm-1mm', '1-5mm'],
+                    datasets: [{
+                        label: 'Particle Count',
+                        data: [156, 89, 67, 34, 18, 8],
+                        backgroundColor: [
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(245, 158, 11, 0.8)',
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(107, 114, 128, 0.8)'
+                        ],
+                        borderRadius: 8,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Particles'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Polymer Breakdown Chart - Updated with realistic environmental proportions
+            const polymerCtx = document.getElementById('polymerChart').getContext('2d');
+            new Chart(polymerCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['PE (Polyethylene)', 'PP (Polypropylene)', 'PET', 'PS (Polystyrene)', 'PVC', 'Others'],
+                    datasets: [{
+                        data: [28.4, 22.1, 16.7, 12.3, 8.9, 11.6],
+                        backgroundColor: [
+                            '#3b82f6',
+                            '#22c55e',
+                            '#a855f7',
+                            '#f59e0b',
+                            '#ef4444',
+                            '#6b7280'
+                        ],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Export functionality
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            // Create CSV data
+            const csvData = [
+                ['Station', 'Concentration (particles/L)', 'Average Size (μm)', 'PE %', 'PP %', 'PET %', 'Status'],
+                ['Mumbai-01', '245', '127.8', '31.2', '24.8', '18.5', 'Normal'],
+                ['Mumbai-02', '189', '142.3', '28.7', '26.1', '20.2', 'Normal'],
+                ['Mumbai-03', '312', '98.5', '35.4', '22.3', '16.8', 'Elevated'],
+                ['Mumbai-04', '167', '156.2', '29.8', '25.9', '19.7', 'Normal'],
+                ['Mumbai-05', '203', '134.7', '32.1', '24.2', '17.9', 'Normal'],
+                ['Delhi-01', '178', '118.9', '30.5', '25.6', '18.8', 'Normal'],
+                ['Delhi-02', '234', '145.2', '33.2', '23.7', '17.1', 'Normal'],
+                ['Kolkata-01', '298', '102.4', '34.8', '21.9', '16.3', 'Elevated'],
+                ['Chennai-01', '156', '167.8', '28.3', '27.2', '21.5', 'Normal'],
+                ['Bangalore-01', '187', '139.6', '31.7', '24.9', '18.4', 'Normal']
+            ];
+            
+            // Convert to CSV string
+            const csvString = csvData.map(row => row.join(',')).join('\n');
+            
+            // Create download link
+            const blob = new Blob([csvString], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `microplastics-data-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            
+            // Show success message
+            const button = this;
+            const originalText = button.textContent;
+            button.textContent = 'Downloaded!';
+            button.classList.remove('bg-primary-600');
+            button.classList.add('bg-green-600');
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-600');
+                button.classList.add('bg-primary-600');
+            }, 2000);
+        });
+
+        // View Details buttons functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('View Details')) {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.bg-white');
+                    const title = section.querySelector('h3').textContent;
+                    
+                    if (title.includes('Polymer')) {
+                        // Open polymer breakdown details
+                        const detailsHTML = `
+                            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                                <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto">
+                                    <div class="p-6 border-b border-slate-200">
+                                        <h3 class="text-xl font-bold text-slate-900">Detailed Polymer Analysis</h3>
+                                        <button class="absolute top-4 right-4 text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="grid grid-cols-2 gap-4 mb-6">
+                                            <div class="bg-blue-50 p-4 rounded-lg">
+                                                <h4 class="font-semibold text-blue-900">Polyethylene (PE)</h4>
+                                                <p class="text-2xl font-bold text-blue-700">31.2%</p>
+                                                <p class="text-sm text-blue-600">Most common plastic found</p>
+                                            </div>
+                                            <div class="bg-green-50 p-4 rounded-lg">
+                                                <h4 class="font-semibold text-green-900">Polypropylene (PP)</h4>
+                                                <p class="text-2xl font-bold text-green-700">24.8%</p>
+                                                <p class="text-sm text-green-600">Packaging materials</p>
+                                            </div>
+                                            <div class="bg-purple-50 p-4 rounded-lg">
+                                                <h4 class="font-semibold text-purple-900">PET Bottles</h4>
+                                                <p class="text-2xl font-bold text-purple-700">18.5%</p>
+                                                <p class="text-sm text-purple-600">Beverage containers</p>
+                                            </div>
+                                            <div class="bg-orange-50 p-4 rounded-lg">
+                                                <h4 class="font-semibold text-orange-900">Others</h4>
+                                                <p class="text-2xl font-bold text-orange-700">25.5%</p>
+                                                <p class="text-sm text-orange-600">PS, PVC, Mixed</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-sm text-slate-600">
+                                            <p class="mb-2"><strong>Analysis Method:</strong> FTIR Spectroscopy</p>
+                                            <p class="mb-2"><strong>Sample Size:</strong> 1,247 particles</p>
+                                            <p><strong>Confidence Level:</strong> 95.2%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        document.body.insertAdjacentHTML('beforeend', detailsHTML);
+                    } else {
+                        // Generic details modal
+                        alert(`Detailed view for ${title} will open in a new window`);
+                    }
+                });
+            }
+            
+            if (button.textContent.includes('View All')) {
+                button.addEventListener('click', function() {
+                    const section = this.closest('.bg-white');
+                    const title = section.querySelector('h3').textContent;
+                    
+                    if (title.includes('Activity')) {
+                        // Show all activity
+                        window.open('activity.html', '_blank');
+                    } else {
+                        alert(`Full ${title} view will open in a new window`);
+                    }
+                });
+            }
+        });
+
+        // Add click handlers for alert items (make them interactive)
+        document.querySelectorAll('.bg-red-50, .bg-orange-50, .bg-yellow-50').forEach(alert => {
+            alert.style.cursor = 'pointer';
+            alert.addEventListener('click', function() {
+                const alertTitle = this.querySelector('.font-medium').textContent;
+                const alertDetails = this.querySelector('.text-xs').textContent;
+                
+                const alertModal = `
+                    <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                        <div class="bg-white rounded-2xl max-w-md w-full">
+                            <div class="p-6 border-b border-slate-200">
+                                <h3 class="text-xl font-bold text-slate-900">Alert Details</h3>
+                                <button class="absolute top-4 right-4 text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="p-6">
+                                <h4 class="font-semibold text-slate-900 mb-2">${alertTitle}</h4>
+                                <p class="text-slate-600 mb-4">${alertDetails}</p>
+                                <div class="flex space-x-2">
+                                    <button class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 text-sm" onclick="alert('Action taken!'); this.closest('.fixed').remove();">
+                                        Take Action
+                                    </button>
+                                    <button class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 text-sm" onclick="this.closest('.fixed').remove();">
+                                        Dismiss
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', alertModal);
+            });
+        });
+
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', initializeCharts);
+    </script>
+</body>
+</html>xx

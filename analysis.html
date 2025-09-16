@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis — MicroPlastics Monitor</title>
+    
+    <!-- Google Fonts - Inter & Lexend -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d'
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                        lexend: ['Lexend', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '22': '5.5rem'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 font-inter text-slate-900 overflow-x-hidden">
+    <!-- Sidebar Navigation -->
+    <div class="fixed left-0 top-0 z-50 h-full w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
+        <!-- Logo Section -->
+        <div class="px-6 py-6 border-b border-slate-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-lexend font-bold text-slate-900">MicroPlastics</h1>
+                    <p class="text-xs text-slate-500 font-medium">Monitor</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="px-4 py-6 space-y-2">
+            <a href="index.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"></path>
+                </svg>
+                <span class="font-medium">Overview</span>
+            </a>
+            
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-700 rounded-xl bg-slate-100 border border-slate-200" id="nav-analysis">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span class="font-medium">Analysis</span>
+            </a>
+            
+            <a href="glossary.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span class="font-medium">Glossary</span>
+            </a>
+        </nav>
+
+        <!-- Analysis Tools -->
+        <div class="px-4 py-4 border-t border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Analysis Tools</p>
+            <div class="space-y-2">
+                <button class="w-full flex items-center space-x-3 px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                    </svg>
+                    <span>Trend Analysis</span>
+                </button>
+                <button class="w-full flex items-center space-x-3 px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Correlations</span>
+                </button>
+                <button class="w-full flex items-center space-x-3 px-4 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                    <span>Patterns</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Status Indicator -->
+        <div class="absolute bottom-6 left-4 right-4">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
+                    <div>
+                        <p class="text-sm font-medium text-blue-900">Analysis Active</p>
+                        <p class="text-xs text-blue-700">Processing data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-30">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden p-2 rounded-lg hover:bg-slate-100" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Advanced Analysis</h2>
+                        <p class="text-sm text-slate-500">Deep insights and pattern discovery</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    
+                    <!-- Export Button -->
+                    <button class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium text-sm">
+                        Export Analysis
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Analysis Content -->
+        <main class="p-6">
+            <!-- Analysis Summary Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Trend Strength -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900">0.87</p>
+                            <p class="text-sm text-slate-500">correlation</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Trend Strength</span>
+                        <span class="text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">Strong</span>
+                    </div>
+                </div>
+
+                <!-- Anomaly Score -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900">73</p>
+                            <p class="text-sm text-slate-500">score</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Anomaly Score</span>
+                        <span class="text-xs text-orange-600 bg-orange-100 px-2 py-1 rounded-full">Moderate</span>
+                    </div>
+                </div>
+
+                <!-- Pattern Matches -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900">12</p>
+                            <p class="text-sm text-slate-500">patterns</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Pattern Matches</span>
+                        <span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">Good</span>
+                    </div>
+                </div>
+
+                <!-- Data Quality -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-slate-900">96.2</p>
+                            <p class="text-sm text-slate-500">%</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-700">Data Quality</span>
+                        <span class="text-xs text-green-600 bg-green-100 px-2 py-1 rounded-full">Excellent</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Multi-Sensor Trends -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Multi-Sensor Trends</h3>
+                            <p class="text-sm text-slate-500">Cross-sensor correlation analysis</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="multiSensorChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Pattern Discovery -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Pattern Discovery</h3>
+                            <p class="text-sm text-slate-500">Anomaly detection algorithm</p>
+                        </div>
+                        <div class="flex items-center space-x-2 text-xs text-slate-600">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Higher score = more likely anthropogenic</span>
+                        </div>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="patternChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Correlation Matrix and Temporal Analysis -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Correlation Matrix -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Correlation Matrix</h3>
+                            <p class="text-sm text-slate-500">Variable relationships</p>
+                        </div>
+                        <button class="text-sm text-primary-600 hover:text-primary-700">Configure</button>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="correlationChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex justify-between text-xs text-slate-600">
+                        <span>-1.0 (Negative)</span>
+                        <span>0.0 (No correlation)</span>
+                        <span>+1.0 (Positive)</span>
+                    </div>
+                </div>
+
+                <!-- Temporal Heatmap -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-900">Temporal Heatmap</h3>
+                            <p class="text-sm text-slate-500">Time-based concentration patterns</p>
+                        </div>
+                        <select class="px-2 py-1 bg-slate-100 border border-slate-200 rounded text-xs">
+                            <option>By Hour</option>
+                            <option>By Day</option>
+                            <option>By Week</option>
+                        </select>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="temporalChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis Tables -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Statistical Summary -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Statistical Summary</h3>
+                        <button class="text-sm text-primary-600 hover:text-primary-700">Export CSV</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200">
+                                    <th class="text-left py-3 px-2 font-medium text-slate-700">Metric</th>
+                                    <th class="text-right py-3 px-2 font-medium text-slate-700">Value</th>
+                                    <th class="text-right py-3 px-2 font-medium text-slate-700">Std Dev</th>
+                                    <th class="text-right py-3 px-2 font-medium text-slate-700">Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr>
+                                    <td class="py-3 px-2 text-slate-900">Concentration</td>
+                                    <td class="py-3 px-2 text-right font-medium">245.3</td>
+                                    <td class="py-3 px-2 text-right text-slate-600">±45.2</td>
+                                    <td class="py-3 px-2 text-right">
+                                        <span class="text-green-600">↗ +12%</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-2 text-slate-900">Avg Size</td>
+                                    <td class="py-3 px-2 text-right font-medium">127.8</td>
+                                    <td class="py-3 px-2 text-right text-slate-600">±23.1</td>
+                                    <td class="py-3 px-2 text-right">
+                                        <span class="text-red-600">↘ -5%</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-2 text-slate-900">PE %</td>
+                                    <td class="py-3 px-2 text-right font-medium">31.2</td>
+                                    <td class="py-3 px-2 text-right text-slate-600">±7.8</td>
+                                    <td class="py-3 px-2 text-right">
+                                        <span class="text-green-600">↗ +3%</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-2 text-slate-900">PP %</td>
+                                    <td class="py-3 px-2 text-right font-medium">24.8</td>
+                                    <td class="py-3 px-2 text-right text-slate-600">±6.3</td>
+                                    <td class="py-3 px-2 text-right">
+                                        <span class="text-slate-600">→ 0%</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-2 text-slate-900">PET %</td>
+                                    <td class="py-3 px-2 text-right font-medium">18.5</td>
+                                    <td class="py-3 px-2 text-right text-slate-600">±4.1</td>
+                                    <td class="py-3 px-2 text-right">
+                                        <span class="text-red-600">↘ -8%</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Analysis Insights -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold text-slate-900">Key Insights</h3>
+                        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded-full">AI Generated</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-blue-900 mb-1">Strong Temporal Pattern</h4>
+                                    <p class="text-sm text-blue-800">Concentration peaks during 6-8 AM and 4-6 PM, suggesting anthropogenic sources related to human activity patterns.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-orange-50 border border-orange-200 rounded-xl">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-orange-900 mb-1">Size Distribution Anomaly</h4>
+                                    <p class="text-sm text-orange-800">Unusual increase in particles >200μm detected at Station 03. Recommend investigating potential new source.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-green-50 border border-green-200 rounded-xl">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium text-green-900 mb-1">Polymer Correlation</h4>
+                                    <p class="text-sm text-green-800">Strong positive correlation (r=0.87) between PE and PP concentrations suggests common source origin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 lg:ml-64">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">MicroPlastics Dashboard</h3>
+            </div>
+            <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                Advancing microplastics research through comprehensive monitoring, analysis, and education for a cleaner future.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-white transition-colors">Dashboard</a>
+                <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors">← Analysis</a>
+                <a href="glossary.html" class="hover:text-white transition-colors">Glossary</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        // Close sidebar when clicking overlay
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Initialize analysis charts
+        function initializeAnalysisCharts() {
+            // Set default Chart.js options for modern styling
+            Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+            Chart.defaults.color = '#64748b';
+            Chart.defaults.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+            Chart.defaults.borderColor = '#e2e8f0';
+
+            // Multi-Sensor Trends Chart
+            const multiSensorCtx = document.getElementById('multiSensorChart').getContext('2d');
+            new Chart(multiSensorCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6'],
+                    datasets: [
+                        {
+                            label: 'Station 01-03',
+                            data: [220, 245, 210, 285, 320, 275],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Station 04-06',
+                            data: [180, 195, 170, 235, 280, 235],
+                            borderColor: '#22c55e',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Station 07-10',
+                            data: [160, 175, 150, 205, 240, 195],
+                            borderColor: '#a855f7',
+                            backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                            borderWidth: 3,
+                            fill: false,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Pattern Discovery Chart (Scatter plot)
+            const patternCtx = document.getElementById('patternChart').getContext('2d');
+            new Chart(patternCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Anomaly Score',
+                        data: [
+                            {x: 45, y: 82}, {x: 67, y: 73}, {x: 89, y: 91}, {x: 156, y: 45},
+                            {x: 178, y: 67}, {x: 234, y: 89}, {x: 267, y: 34}, {x: 289, y: 78},
+                            {x: 312, y: 92}, {x: 345, y: 23}, {x: 378, y: 56}, {x: 412, y: 85}
+                        ],
+                        backgroundColor: function(context) {
+                            const value = context.parsed.y;
+                            if (value > 80) return 'rgba(239, 68, 68, 0.8)'; // Red for high anomaly
+                            if (value > 60) return 'rgba(245, 158, 11, 0.8)'; // Orange for medium
+                            return 'rgba(34, 197, 94, 0.8)'; // Green for normal
+                        },
+                        borderColor: function(context) {
+                            const value = context.parsed.y;
+                            if (value > 80) return '#dc2626';
+                            if (value > 60) return '#d97706';
+                            return '#16a34a';
+                        },
+                        pointRadius: 8,
+                        pointHoverRadius: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Concentration (particles/L)'
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Anomaly Score'
+                            },
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+            // Correlation Matrix (Heatmap simulation with bar chart)
+            const correlationCtx = document.getElementById('correlationChart').getContext('2d');
+            new Chart(correlationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['PE-PP', 'PE-PET', 'PE-Size', 'PP-PET', 'PP-Size', 'PET-Size'],
+                    datasets: [{
+                        label: 'Correlation',
+                        data: [0.87, 0.23, -0.45, 0.34, -0.12, 0.56],
+                        backgroundColor: function(context) {
+                            const value = context.parsed.y;
+                            if (value > 0.5) return 'rgba(34, 197, 94, 0.8)';
+                            if (value > 0) return 'rgba(59, 130, 246, 0.8)';
+                            if (value > -0.5) return 'rgba(245, 158, 11, 0.8)';
+                            return 'rgba(239, 68, 68, 0.8)';
+                        },
+                        borderRadius: 6,
+                        borderSkipped: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            min: -1,
+                            max: 1
+                        }
+                    }
+                }
+            });
+
+            // Temporal Heatmap (Line chart showing hourly patterns)
+            const temporalCtx = document.getElementById('temporalChart').getContext('2d');
+            new Chart(temporalCtx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+                    datasets: [
+                        {
+                            label: 'Monday',
+                            data: [120, 110, 280, 180, 160, 140, 320, 200],
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: false
+                        },
+                        {
+                            label: 'Wednesday',
+                            data: [100, 95, 260, 160, 140, 120, 300, 180],
+                            borderColor: '#22c55e',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            borderWidth: 2,
+                            fill: false
+                        },
+                        {
+                            label: 'Friday',
+                            data: [130, 125, 290, 190, 170, 150, 340, 220],
+                            borderColor: '#a855f7',
+                            backgroundColor: 'rgba(168, 85, 247, 0.1)',
+                            borderWidth: 2,
+                            fill: false
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 15
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            border: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: '#f1f5f9'
+                            },
+                            border: {
+                                display: false
+                            },
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        // Button functionality for analysis tools
+        function addAnalysisButtonHandlers() {
+            // Export Analysis button
+            document.querySelector('button:contains("Export Analysis")') || 
+            document.querySelector('.bg-primary-600').addEventListener('click', function() {
+                const analysisData = [
+                    ['Metric', 'Value', 'Trend', 'Status'],
+                    ['Trend Strength', '0.87', '+12%', 'Strong'],
+                    ['Anomaly Score', '73', '0%', 'Moderate'],
+                    ['Pattern Matches', '12', '+3%', 'Good'],
+                    ['Data Quality', '96.2%', '+0.5%', 'Excellent'],
+                    ['Total Samples', '1,247', '+156', 'Active'],
+                    ['Avg Concentration', '245.3 ± 45.2', '+12%', 'Elevated'],
+                    ['Avg Size', '127.8 ± 23.1', '-5%', 'Normal'],
+                    ['PE Percentage', '31.2 ± 7.8%', '+3%', 'Normal'],
+                    ['PP Percentage', '24.8 ± 6.3%', '0%', 'Normal'],
+                    ['PET Percentage', '18.5 ± 4.1%', '-8%', 'Decreasing']
+                ];
+                
+                const csvString = analysisData.map(row => row.join(',')).join('\n');
+                const blob = new Blob([csvString], { type: 'text/csv' });
+                const url = window.URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `microplastics-analysis-${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(url);
+                
+                // Success feedback
+                this.textContent = 'Downloaded!';
+                this.classList.remove('bg-primary-600');
+                this.classList.add('bg-green-600');
+                setTimeout(() => {
+                    this.textContent = 'Export Analysis';
+                    this.classList.remove('bg-green-600');
+                    this.classList.add('bg-primary-600');
+                }, 2000);
+            });
+
+            // Analysis tool buttons
+            document.querySelectorAll('button').forEach(button => {
+                const buttonText = button.textContent.trim();
+                
+                if (buttonText === 'Trend Analysis') {
+                    button.addEventListener('click', function() {
+                        alert('Trend Analysis: Correlation coefficient of 0.87 indicates strong positive correlation between concentration and time. Seasonal patterns detected.');
+                    });
+                }
+                
+                if (buttonText === 'Correlations') {
+                    button.addEventListener('click', function() {
+                        alert('Correlation Analysis: Strong PE-PP correlation (r=0.87). Moderate size-concentration correlation (r=0.56). Weak temporal correlations detected.');
+                    });
+                }
+                
+                if (buttonText === 'Patterns') {
+                    button.addEventListener('click', function() {
+                        alert('Pattern Recognition: 12 recurring patterns identified. Peak concentrations at 6-8 AM and 4-6 PM suggest anthropogenic sources.');
+                    });
+                }
+                
+                if (buttonText === 'Configure') {
+                    button.addEventListener('click', function() {
+                        const configModal = `
+                            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                                <div class="bg-white rounded-2xl max-w-md w-full">
+                                    <div class="p-6 border-b border-slate-200">
+                                        <h3 class="text-xl font-bold text-slate-900">Chart Configuration</h3>
+                                        <button class="absolute top-4 right-4 text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="p-6 space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-medium text-slate-700 mb-2">Variables to Show</label>
+                                            <div class="space-y-2">
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" checked class="mr-2"> PE Concentration
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" checked class="mr-2"> PP Concentration
+                                                </label>
+                                                <label class="flex items-center">
+                                                    <input type="checkbox" class="mr-2"> PET Concentration
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="flex space-x-2">
+                                            <button class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 text-sm" onclick="alert('Configuration saved!'); this.closest('.fixed').remove();">
+                                                Apply
+                                            </button>
+                                            <button class="px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 text-sm" onclick="this.closest('.fixed').remove();">
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        document.body.insertAdjacentHTML('beforeend', configModal);
+                    });
+                }
+                
+                if (buttonText === 'Export CSV') {
+                    button.addEventListener('click', function() {
+                        const statisticalData = [
+                            ['Metric', 'Value', 'Std Dev', 'Trend'],
+                            ['Concentration', '245.3', '±45.2', '+12%'],
+                            ['Avg Size', '127.8', '±23.1', '-5%'],
+                            ['PE %', '31.2', '±7.8', '+3%'],
+                            ['PP %', '24.8', '±6.3', '0%'],
+                            ['PET %', '18.5', '±4.1', '-8%']
+                        ];
+                        
+                        const csvString = statisticalData.map(row => row.join(',')).join('\n');
+                        const blob = new Blob([csvString], { type: 'text/csv' });
+                        const url = window.URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = `statistical-summary-${new Date().toISOString().split('T')[0]}.csv`;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        window.URL.revokeObjectURL(url);
+                        
+                        // Success feedback
+                        this.textContent = 'Downloaded!';
+                        this.classList.add('text-green-600');
+                        setTimeout(() => {
+                            this.textContent = 'Export CSV';
+                            this.classList.remove('text-green-600');
+                        }, 2000);
+                    });
+                }
+            });
+
+            // Dropdown change handlers
+            document.querySelectorAll('select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const selectedValue = this.value;
+                    console.log(`Filter changed to: ${selectedValue}`);
+                    // In real implementation, this would update charts
+                    
+                    // Show loading indicator
+                    const charts = document.querySelectorAll('canvas');
+                    charts.forEach(chart => {
+                        chart.style.opacity = '0.5';
+                        setTimeout(() => {
+                            chart.style.opacity = '1';
+                        }, 500);
+                    });
+                });
+            });
+        }
+
+        // Initialize charts when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnalysisCharts();
+            addAnalysisButtonHandlers();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glossary — MicroPlastics Monitor</title>
+    
+    <!-- Google Fonts - Inter & Lexend -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d'
+                        },
+                        blue: {
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                        lexend: ['Lexend', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 font-inter text-slate-900 overflow-x-hidden">
+    <!-- Sidebar Navigation -->
+    <div class="fixed left-0 top-0 z-50 h-full w-64 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out" id="sidebar">
+        <!-- Logo Section -->
+        <div class="px-6 py-6 border-b border-slate-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-lexend font-bold text-slate-900">MicroPlastics</h1>
+                    <p class="text-xs text-slate-500 font-medium">Monitor</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="px-4 py-6 space-y-2">
+            <a href="index.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v6H8V5z"></path>
+                </svg>
+                <span class="font-medium">Overview</span>
+            </a>
+            
+            <a href="analysis.html" class="flex items-center space-x-3 px-4 py-3 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+                <span class="font-medium">Analysis</span>
+            </a>
+            
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-700 rounded-xl bg-slate-100 border border-slate-200" id="nav-glossary">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                </svg>
+                <span class="font-medium">Glossary</span>
+            </a>
+        </nav>
+
+        <!-- Quick Navigation -->
+        <div class="px-4 py-4 border-t border-slate-200">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Quick Navigation</p>
+            <div class="space-y-2">
+                <a href="#fundamentals" class="w-full flex items-center space-x-2 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                    <span>Fundamentals</span>
+                </a>
+                <a href="#polymers" class="w-full flex items-center space-x-2 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                    <span>Polymers</span>
+                </a>
+                <a href="#detection" class="w-full flex items-center space-x-2 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <span>Detection</span>
+                </a>
+                <a href="#environmental" class="w-full flex items-center space-x-2 px-3 py-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"></path>
+                    </svg>
+                    <span>Environmental</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Search Box -->
+        <div class="absolute bottom-6 left-4 right-4">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <div class="relative">
+                    <input type="text" id="glossarySearch" placeholder="Search terms..." 
+                           class="w-full px-3 py-2 pl-9 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden" id="sidebar-overlay"></div>
+
+    <!-- Main Content -->
+    <div class="lg:ml-64">
+        <!-- Top Header -->
+        <header class="bg-white border-b border-slate-200 px-6 py-4 sticky top-0 z-30">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <!-- Mobile Menu Button -->
+                    <button class="lg:hidden p-2 rounded-lg hover:bg-slate-100" id="mobile-menu-btn">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Microplastics Glossary</h2>
+                        <p class="text-sm text-slate-500">Educational reference guide</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <!-- Filter Controls -->
+                    <select class="px-3 py-2 bg-slate-100 border border-slate-200 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <option>All Categories</option>
+                        <option>Fundamentals</option>
+                        <option>Polymers</option>
+                        <option>Detection</option>
+                        <option>Environmental</option>
+                    </select>
+                    
+                    <!-- View Toggle -->
+                    <div class="flex bg-slate-100 rounded-lg p-1">
+                        <button class="px-3 py-1 bg-white rounded-md shadow-sm text-sm font-medium" id="card-view">Cards</button>
+                        <button class="px-3 py-1 text-sm font-medium text-slate-600" id="list-view">List</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Glossary Content -->
+        <main class="p-6">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-primary-50 to-blue-50 rounded-2xl p-8 mb-8">
+                <div class="max-w-2xl">
+                    <h1 class="text-3xl font-bold text-slate-900 mb-4">Comprehensive Microplastics Reference</h1>
+                    <p class="text-lg text-slate-600 mb-6">Explore definitions, polymer types, detection methods, and environmental impacts in our educational glossary.</p>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-slate-500">📚 24 Terms</span>
+                        <span class="text-sm text-slate-500">🔬 4 Categories</span>
+                        <span class="text-sm text-slate-500">📊 Updated Daily</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fundamentals Section -->
+            <section id="fundamentals" class="mb-12">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-1 h-8 bg-blue-500 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-slate-900">Fundamentals</h2>
+                    <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">6 terms</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Microplastics -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Microplastics</h3>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">Core</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Plastic particles smaller than 5mm in diameter, originating from larger plastic debris breakdown or manufactured at microscopic size.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Size range:</strong> 1μm - 5mm<br>
+                            <strong>Sources:</strong> Primary & Secondary
+                        </div>
+                    </div>
+
+                    <!-- Nanoplastics -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Nanoplastics</h3>
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium">Advanced</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Extremely small plastic particles less than 1μm, often result of further degradation of microplastics.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Size range:</strong> 1nm - 1μm<br>
+                            <strong>Detection:</strong> Electron microscopy
+                        </div>
+                    </div>
+
+                    <!-- Primary Microplastics -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Primary Microplastics</h3>
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">Source</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Plastics manufactured at microscopic size for specific applications like cosmetics, abrasives, and medical applications.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Examples:</strong> Microbeads, pellets<br>
+                            <strong>Control:</strong> Regulation possible
+                        </div>
+                    </div>
+
+                    <!-- Secondary Microplastics -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Secondary Microplastics</h3>
+                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs font-medium">Source</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Result from breakdown of larger plastic items through weathering, UV radiation, and mechanical stress.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Origin:</strong> Plastic waste<br>
+                            <strong>Prevention:</strong> Waste management
+                        </div>
+                    </div>
+
+                    <!-- Fragmentation -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Fragmentation</h3>
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Process</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Physical breakdown of plastic materials into smaller fragments due to environmental stressors and time.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Factors:</strong> UV, temperature, waves<br>
+                            <strong>Timeline:</strong> Decades to centuries
+                        </div>
+                    </div>
+
+                    <!-- Bioaccumulation -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Bioaccumulation</h3>
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-medium">Effect</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Accumulation of microplastics in living organisms faster than they can be eliminated or metabolized.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Risk:</strong> Food chain transfer<br>
+                            <strong>Impact:</strong> Health concerns
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Polymers Section -->
+            <section id="polymers" class="mb-12">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-1 h-8 bg-emerald-500 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-slate-900">Common Polymer Types</h2>
+                    <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs font-medium">6 terms</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Polyethylene (PE) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Polyethylene (PE)</h3>
+                            <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs font-medium">Common</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Most widely produced plastic, commonly found in packaging materials, plastic bags, and bottles.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> 0.91-0.96 g/cm³<br>
+                            <strong>Environmental persistence:</strong> Very high<br>
+                            <strong>Common sources:</strong> Bags, containers
+                        </div>
+                    </div>
+
+                    <!-- Polypropylene (PP) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Polypropylene (PP)</h3>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">Versatile</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Thermoplastic polymer used in packaging, textiles, automotive parts, and food containers.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> 0.90-0.91 g/cm³<br>
+                            <strong>Properties:</strong> Chemical resistant<br>
+                            <strong>Applications:</strong> Food packaging, textiles
+                        </div>
+                    </div>
+
+                    <!-- Polyethylene Terephthalate (PET) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">PET</h3>
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium">Recyclable</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Polyethylene Terephthalate, commonly used for beverage bottles and food packaging.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> 1.38-1.41 g/cm³<br>
+                            <strong>Recycling code:</strong> #1<br>
+                            <strong>Main use:</strong> Bottles, containers
+                        </div>
+                    </div>
+
+                    <!-- Polystyrene (PS) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Polystyrene (PS)</h3>
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Concern</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Synthetic aromatic hydrocarbon polymer, often found as expanded foam in disposable containers.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> 1.05 g/cm³<br>
+                            <strong>Forms:</strong> Solid, foam<br>
+                            <strong>Environmental impact:</strong> High
+                        </div>
+                    </div>
+
+                    <!-- Polyvinyl Chloride (PVC) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">PVC</h3>
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-medium">Industrial</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Polyvinyl Chloride, widely used in construction, pipes, and flexible packaging materials.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> 1.38 g/cm³<br>
+                            <strong>Applications:</strong> Pipes, cables<br>
+                            <strong>Additives:</strong> Plasticizers common
+                        </div>
+                    </div>
+
+                    <!-- Polyurethane (PU) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Polyurethane (PU)</h3>
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full text-xs font-medium">Foam</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Polymer used in foams, elastomers, and coatings, commonly degrading into microplastic fragments.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Density:</strong> Variable<br>
+                            <strong>Sources:</strong> Furniture, insulation<br>
+                            <strong>Degradation:</strong> UV sensitive
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detection Methods Section -->
+            <section id="detection" class="mb-12">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-1 h-8 bg-purple-500 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-slate-900">Detection & Analysis Methods</h2>
+                    <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium">6 terms</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- FTIR Spectroscopy -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">FTIR Spectroscopy</h3>
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium">Primary</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Fourier Transform Infrared Spectroscopy, gold standard for polymer identification in microplastic research.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Accuracy:</strong> Very high<br>
+                            <strong>Size limit:</strong> ~10μm<br>
+                            <strong>Time:</strong> Minutes per sample
+                        </div>
+                    </div>
+
+                    <!-- Raman Spectroscopy -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Raman Spectroscopy</h3>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">Precise</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Molecular vibration analysis technique excellent for small particle identification and characterization.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Resolution:</strong> Sub-micron<br>
+                            <strong>Advantage:</strong> No sample prep<br>
+                            <strong>Limitation:</strong> Fluorescence interference
+                        </div>
+                    </div>
+
+                    <!-- Pyrolysis-GC/MS -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Pyrolysis-GC/MS</h3>
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">Quantitative</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Thermal decomposition followed by gas chromatography and mass spectrometry for precise quantification.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Capability:</strong> Mass quantification<br>
+                            <strong>Sample size:</strong> Very small<br>
+                            <strong>Destructive:</strong> Yes
+                        </div>
+                    </div>
+
+                    <!-- SEM Analysis -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">SEM Analysis</h3>
+                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs font-medium">Imaging</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Scanning Electron Microscopy provides high-resolution imaging and morphological characterization.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Resolution:</strong> Nanometer scale<br>
+                            <strong>Information:</strong> Shape, surface<br>
+                            <strong>Limitation:</strong> No composition
+                        </div>
+                    </div>
+
+                    <!-- Flow Cytometry -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Flow Cytometry</h3>
+                            <span class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full text-xs font-medium">Rapid</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">High-throughput particle counting and sizing method for rapid microplastic quantification.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Speed:</strong> Thousands per second<br>
+                            <strong>Parameters:</strong> Size, fluorescence<br>
+                            <strong>Use case:</strong> Water samples
+                        </div>
+                    </div>
+
+                    <!-- Visual Sorting -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Visual Sorting</h3>
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Manual</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Manual identification under microscope, often first step in microplastic analysis workflows.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Accuracy:</strong> Operator dependent<br>
+                            <strong>Cost:</strong> Low<br>
+                            <strong>Size limit:</strong> >100μm typically
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Environmental Impact Section -->
+            <section id="environmental" class="mb-12">
+                <div class="flex items-center space-x-4 mb-6">
+                    <div class="w-1 h-8 bg-orange-500 rounded-full"></div>
+                    <h2 class="text-2xl font-bold text-slate-900">Environmental Impact</h2>
+                    <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs font-medium">6 terms</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Marine Pollution -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Marine Pollution</h3>
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Critical</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Widespread contamination of ocean ecosystems with microplastics affecting marine life and food webs.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Concentration:</strong> 1-5 particles/L seawater<br>
+                            <strong>Impact:</strong> Food web disruption<br>
+                            <strong>Persistence:</strong> Centuries
+                        </div>
+                    </div>
+
+                    <!-- Trophic Transfer -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Trophic Transfer</h3>
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs font-medium">Process</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Movement of microplastics through food chain levels, from primary producers to top predators.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Mechanism:</strong> Ingestion, predation<br>
+                            <strong>Effect:</strong> Biomagnification<br>
+                            <strong>Concern:</strong> Human exposure
+                        </div>
+                    </div>
+
+                    <!-- Plastic Additives -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Plastic Additives</h3>
+                            <span class="bg-purple-100 text-purple-700 px-2 py-1 rounded-full text-xs font-medium">Chemical</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Chemical compounds added to plastics that can leach into environment from microplastic particles.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Types:</strong> Plasticizers, stabilizers<br>
+                            <strong>Concern:</strong> Endocrine disruption<br>
+                            <strong>Examples:</strong> BPA, phthalates
+                        </div>
+                    </div>
+
+                    <!-- Biofilm Formation -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Biofilm Formation</h3>
+                            <span class="bg-green-100 text-green-700 px-2 py-1 rounded-full text-xs font-medium">Biological</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Microbial communities that colonize microplastic surfaces, creating "plastisphere" ecosystems.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Timeline:</strong> Days to weeks<br>
+                            <strong>Effect:</strong> Density change<br>
+                            <strong>Risk:</strong> Pathogen transport
+                        </div>
+                    </div>
+
+                    <!-- Atmospheric Transport -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Atmospheric Transport</h3>
+                            <span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-full text-xs font-medium">Global</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Long-range transport of microplastics through atmospheric currents, reaching remote areas.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Distance:</strong> Thousands of km<br>
+                            <strong>Deposition:</strong> Rain, snow<br>
+                            <strong>Discovery:</strong> Arctic, mountains
+                        </div>
+                    </div>
+
+                    <!-- Ingestion Impact -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 hover:shadow-lg transition-shadow">
+                        <div class="flex items-start justify-between mb-4">
+                            <h3 class="text-lg font-bold text-slate-900">Ingestion Impact</h3>
+                            <span class="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-medium">Health</span>
+                        </div>
+                        <p class="text-slate-600 mb-4">Physical and chemical effects on organisms that consume microplastic particles.</p>
+                        <div class="text-sm text-slate-500">
+                            <strong>Physical:</strong> Gut blockage<br>
+                            <strong>Chemical:</strong> Toxin exposure<br>
+                            <strong>Studies:</strong> Laboratory, field
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 lg:ml-64">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="flex items-center justify-center space-x-3 mb-6">
+                <div class="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold">MicroPlastics Dashboard</h3>
+            </div>
+            <p class="text-gray-400 mb-6 max-w-2xl mx-auto">
+                Advancing microplastics research through comprehensive monitoring, analysis, and education for a cleaner future.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400">
+                <a href="index.html" class="hover:text-white transition-colors">Dashboard</a>
+                <a href="analysis.html" class="hover:text-white transition-colors">Analysis</a>
+                <a href="#" class="text-primary-400 hover:text-primary-300 transition-colors">← Glossary</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        });
+
+        // Close sidebar when clicking overlay
+        document.getElementById('sidebar-overlay').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        });
+
+        // Search functionality
+        document.getElementById('glossarySearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.bg-white.rounded-2xl');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // View toggle functionality
+        document.getElementById('card-view').addEventListener('click', function() {
+            this.classList.add('bg-white', 'rounded-md', 'shadow-sm');
+            this.classList.remove('text-slate-600');
+            document.getElementById('list-view').classList.remove('bg-white', 'rounded-md', 'shadow-sm');
+            document.getElementById('list-view').classList.add('text-slate-600');
+            
+            // Switch to card view (already default)
+            document.querySelectorAll('section > div:last-child').forEach(container => {
+                container.className = container.className.replace(/grid-cols-\d+/, 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3');
+            });
+        });
+
+        document.getElementById('list-view').addEventListener('click', function() {
+            this.classList.add('bg-white', 'rounded-md', 'shadow-sm');
+            this.classList.remove('text-slate-600');
+            document.getElementById('card-view').classList.remove('bg-white', 'rounded-md', 'shadow-sm');
+            document.getElementById('card-view').classList.add('text-slate-600');
+            
+            // Switch to list view
+            document.querySelectorAll('section > div:last-child').forEach(container => {
+                container.className = container.className.replace(/grid-cols-\d+ md:grid-cols-\d+ lg:grid-cols-\d+/, 'grid-cols-1');
+            });
+        });
+
+        // Category filter
+        document.querySelector('select').addEventListener('change', function(e) {
+            const category = e.target.value;
+            const sections = document.querySelectorAll('section[id]');
+            
+            sections.forEach(section => {
+                if (category === 'All Categories' || section.id === category.toLowerCase()) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // Add scroll spy for navigation highlighting
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-slate-900', 'bg-slate-100');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-slate-900', 'bg-slate-100');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
