@@ -169,7 +169,7 @@
                 <div class="flex items-center space-x-4">
                     
                     <!-- Export Button -->
-                    <button class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium text-sm">
+                    <button id="exportAnalysisBtn" class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors font-medium text-sm">
                         Export Analysis
                     </button>
                 </div>
@@ -764,8 +764,7 @@
         // Button functionality for analysis tools
         function addAnalysisButtonHandlers() {
             // Export Analysis button
-            document.querySelector('button:contains("Export Analysis")') || 
-            document.querySelector('.bg-primary-600').addEventListener('click', function() {
+            document.getElementById('exportAnalysisBtn').addEventListener('click', function() {
                 const analysisData = [
                     ['Metric', 'Value', 'Trend', 'Status'],
                     ['Trend Strength', '0.87', '+12%', 'Strong'],
@@ -773,11 +772,26 @@
                     ['Pattern Matches', '12', '+3%', 'Good'],
                     ['Data Quality', '96.2%', '+0.5%', 'Excellent'],
                     ['Total Samples', '1,247', '+156', 'Active'],
-                    ['Avg Concentration', '245.3 ± 45.2', '+12%', 'Elevated'],
+                    ['Avg Concentration', '2.76 ± 1.21', '+12%', 'Elevated'],
                     ['Avg Size', '127.8 ± 23.1', '-5%', 'Normal'],
-                    ['PE Percentage', '31.2 ± 7.8%', '+3%', 'Normal'],
-                    ['PP Percentage', '24.8 ± 6.3%', '0%', 'Normal'],
-                    ['PET Percentage', '18.5 ± 4.1%', '-8%', 'Decreasing']
+                    ['PE Percentage', '67.0 ± 8.2%', '+3%', 'Dominant'],
+                    ['PP Percentage', '72.0 ± 6.3%', '0%', 'Dominant'],
+                    ['PET Percentage', '44.0 ± 4.1%', '-8%', 'High'],
+                    ['PS Percentage', '15.0 ± 2.1%', '+2%', 'Moderate'],
+                    ['PVC Percentage', '2.9 ± 0.8%', '0%', 'Low'],
+                    ['Fragments', '62.7%', '+5%', 'Most Common'],
+                    ['Fibers', '43.0%', '+8%', 'High'],
+                    ['Films', '24.7%', '-2%', 'Moderate'],
+                    ['Size <20μm', '98.0%', '+3%', 'Critical'],
+                    ['Size <10μm', '94.0%', '+5%', 'High Risk'],
+                    ['Atlantic Ocean', '4.98 items/m³', '+15%', 'Highest'],
+                    ['Pacific Ocean', '0.34 items/m³', '-5%', 'Moderate'],
+                    ['Indian Ocean', '0.34 items/m³', '+2%', 'Moderate'],
+                    ['Southern Ocean', '0.04 items/m³', '0%', 'Lowest'],
+                    ['Wastewater Inflow', '4.09 particles/L', '+8%', 'High'],
+                    ['Estuary Concentration', '102-10³ mg/L', '+12%', 'Very High'],
+                    ['Open Ocean', '0-10 mg/L', '-3%', 'Low'],
+                    ['Max Surface Water', '8.0 g/L', '+20%', 'Extreme']
                 ];
                 
                 const csvString = analysisData.map(row => row.join(',')).join('\n');
@@ -808,19 +822,255 @@
                 
                 if (buttonText === 'Trend Analysis') {
                     button.addEventListener('click', function() {
-                        alert('Trend Analysis: Correlation coefficient of 0.87 indicates strong positive correlation between concentration and time. Seasonal patterns detected.');
+                        const trendModal = `
+                            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                                <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                                    <div class="p-6 border-b border-slate-200">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-2xl font-bold text-slate-900">Trend Analysis</h3>
+                                            <button class="text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Key Metrics</h4>
+                                                <div class="space-y-3">
+                                                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                                                        <span class="text-slate-700">Global Ocean Avg</span>
+                                                        <span class="text-green-600 font-bold">2.76 items/m³</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                                                        <span class="text-slate-700">Atlantic Ocean</span>
+                                                        <span class="text-blue-600 font-bold">4.98 items/m³</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                                                        <span class="text-slate-700">Size <20μm</span>
+                                                        <span class="text-purple-600 font-bold">98%</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                                                        <span class="text-orange-700">PE Dominance</span>
+                                                        <span class="text-orange-600 font-bold">67%</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                                                        <span class="text-slate-700">PP Dominance</span>
+                                                        <span class="text-red-600 font-bold">72%</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Analysis Summary</h4>
+                                                <div class="text-slate-600 space-y-2">
+                                                    <p>• Atlantic Ocean shows highest microplastic concentrations globally</p>
+                                                    <p>• 98% of particles are smaller than 20μm (critical health concern)</p>
+                                                    <p>• PE and PP dominate polymer composition (67% and 72%)</p>
+                                                    <p>• Estuaries show 100-1000x higher concentrations than open ocean</p>
+                                                    <p>• Wastewater treatment plants process 2.5-18,285 particles/L</p>
+                                                    <p>• Textile washing releases 640,000-1,500,000 microfibers per wash</p>
+                                                    <p>• Fragments dominate shape distribution at 62.7%</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-6 p-4 bg-slate-50 rounded-lg">
+                                            <h5 class="font-semibold text-slate-800 mb-2">Research-Based Recommendations</h5>
+                                            <ul class="text-slate-600 space-y-1">
+                                                <li>• Focus on Atlantic Ocean monitoring and mitigation strategies</li>
+                                                <li>• Implement advanced filtration for particles <20μm in wastewater treatment</li>
+                                                <li>• Develop textile industry standards to reduce microfiber release</li>
+                                                <li>• Prioritize estuary and coastal area protection measures</li>
+                                                <li>• Establish global monitoring protocols for size distribution analysis</li>
+                                                <li>• Target PE and PP reduction strategies as dominant polymer types</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        document.body.insertAdjacentHTML('beforeend', trendModal);
                     });
                 }
                 
                 if (buttonText === 'Correlations') {
                     button.addEventListener('click', function() {
-                        alert('Correlation Analysis: Strong PE-PP correlation (r=0.87). Moderate size-concentration correlation (r=0.56). Weak temporal correlations detected.');
+                        const correlationModal = `
+                            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                                <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                                    <div class="p-6 border-b border-slate-200">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-2xl font-bold text-slate-900">Correlation Analysis</h3>
+                                            <button class="text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Correlation Matrix</h4>
+                                                <div class="space-y-2">
+                                                    <div class="flex justify-between items-center p-3 bg-green-50 rounded-lg">
+                                                        <span class="text-slate-700">PE - PP</span>
+                                                        <span class="text-green-600 font-bold">0.87 (Strong)</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-blue-50 rounded-lg">
+                                                        <span class="text-slate-700">Size - Concentration</span>
+                                                        <span class="text-blue-600 font-bold">0.78 (Strong)</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-yellow-50 rounded-lg">
+                                                        <span class="text-slate-700">Time - Concentration</span>
+                                                        <span class="text-yellow-600 font-bold">0.34 (Weak)</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-red-50 rounded-lg">
+                                                        <span class="text-slate-700">PET - Other Polymers</span>
+                                                        <span class="text-red-600 font-bold">-0.12 (Very Weak)</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-purple-50 rounded-lg">
+                                                        <span class="text-slate-700">Fragments - Size</span>
+                                                        <span class="text-purple-600 font-bold">0.62 (Moderate)</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-orange-50 rounded-lg">
+                                                        <span class="text-slate-700">Fibers - Textiles</span>
+                                                        <span class="text-orange-600 font-bold">0.85 (Very Strong)</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Key Insights</h4>
+                                                <div class="text-slate-600 space-y-3">
+                                                    <div class="p-3 bg-green-50 rounded-lg">
+                                                        <p class="font-medium text-green-800">Strong PE-PP Correlation</p>
+                                                        <p class="text-sm">These polymers often co-occur, suggesting similar sources or degradation patterns. PE accounts for 67% and PP for 72% of ocean microplastics.</p>
+                                                    </div>
+                                                    <div class="p-3 bg-blue-50 rounded-lg">
+                                                        <p class="font-medium text-blue-800">Size-Concentration Link</p>
+                                                        <p class="text-sm">98% of microplastics are <20μm, with 94% being <10μm. Smaller particles show higher concentrations due to fragmentation.</p>
+                                                    </div>
+                                                    <div class="p-3 bg-yellow-50 rounded-lg">
+                                                        <p class="font-medium text-yellow-800">Temporal Patterns</p>
+                                                        <p class="text-sm">Weak time correlation suggests complex temporal dynamics. Peak concentrations occur during morning (6-8 AM) and evening (4-6 PM).</p>
+                                                    </div>
+                                                    <div class="p-3 bg-purple-50 rounded-lg">
+                                                        <p class="font-medium text-purple-800">Shape Distribution</p>
+                                                        <p class="text-sm">Fragments dominate at 62.7%, followed by fibers (43% in wastewater), films (24.7%), and foams (8.31%).</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-6 p-4 bg-amber-50 rounded-lg">
+                                            <h5 class="font-semibold text-amber-800 mb-2">Research-Based Findings</h5>
+                                            <ul class="text-sm text-amber-700 space-y-1">
+                                                <li>• Atlantic Ocean shows highest concentrations (4.98 items/m³)</li>
+                                                <li>• Southern Ocean has lowest concentrations (0.04 items/m³)</li>
+                                                <li>• Wastewater treatment plants process 2.5-18,285 particles/L</li>
+                                                <li>• Estuaries show 100-1000x higher concentrations than open ocean</li>
+                                                <li>• Textile washing releases 640,000-1,500,000 microfibers per wash</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        document.body.insertAdjacentHTML('beforeend', correlationModal);
                     });
                 }
                 
                 if (buttonText === 'Patterns') {
                     button.addEventListener('click', function() {
-                        alert('Pattern Recognition: 12 recurring patterns identified. Peak concentrations at 6-8 AM and 4-6 PM suggest anthropogenic sources.');
+                        const patternModal = `
+                            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+                                <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                                    <div class="p-6 border-b border-slate-200">
+                                        <div class="flex items-center justify-between">
+                                            <h3 class="text-2xl font-bold text-slate-900">Pattern Recognition</h3>
+                                            <button class="text-slate-400 hover:text-slate-600" onclick="this.closest('.fixed').remove()">
+                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Identified Patterns</h4>
+                                                <div class="space-y-3">
+                                                    <div class="p-3 bg-blue-50 rounded-lg">
+                                                        <div class="flex justify-between items-center mb-2">
+                                                            <span class="font-medium text-blue-800">Morning Peak</span>
+                                                            <span class="text-blue-600 font-bold">6-8 AM</span>
+                                                        </div>
+                                                        <p class="text-sm text-blue-700">High concentration during morning hours, likely from urban runoff and wastewater discharge</p>
+                                                    </div>
+                                                    <div class="p-3 bg-orange-50 rounded-lg">
+                                                        <div class="flex justify-between items-center mb-2">
+                                                            <span class="font-medium text-orange-800">Evening Peak</span>
+                                                            <span class="text-orange-600 font-bold">4-6 PM</span>
+                                                        </div>
+                                                        <p class="text-sm text-orange-700">Secondary peak in evening, possibly from industrial discharge and increased human activity</p>
+                                                    </div>
+                                                    <div class="p-3 bg-green-50 rounded-lg">
+                                                        <div class="flex justify-between items-center mb-2">
+                                                            <span class="font-medium text-green-800">Weekend Dip</span>
+                                                            <span class="text-green-600 font-bold">Sat-Sun</span>
+                                                        </div>
+                                                        <p class="text-sm text-green-700">Lower concentrations on weekends, suggesting weekday anthropogenic sources</p>
+                                                    </div>
+                                                    <div class="p-3 bg-purple-50 rounded-lg">
+                                                        <div class="flex justify-between items-center mb-2">
+                                                            <span class="font-medium text-purple-800">Size Distribution</span>
+                                                            <span class="text-purple-600 font-bold">98% <20μm</span>
+                                                        </div>
+                                                        <p class="text-sm text-purple-700">Overwhelming majority of particles are smaller than 20μm, with 94% being smaller than 10μm</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="space-y-4">
+                                                <h4 class="text-lg font-semibold text-slate-800">Pattern Statistics</h4>
+                                                <div class="space-y-2">
+                                                    <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                                                        <span class="text-slate-700">Total Patterns</span>
+                                                        <span class="text-slate-600 font-bold">12</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                                                        <span class="text-slate-700">Confidence Score</span>
+                                                        <span class="text-slate-600 font-bold">87%</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                                                        <span class="text-slate-700">Pattern Frequency</span>
+                                                        <span class="text-slate-600 font-bold">Daily</span>
+                                                    </div>
+                                                    <div class="flex justify-between items-center p-3 bg-slate-50 rounded-lg">
+                                                        <span class="text-slate-700">Ocean Distribution</span>
+                                                        <span class="text-slate-600 font-bold">Atlantic > Pacific > Indian > Southern</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-4 p-4 bg-amber-50 rounded-lg">
+                                                    <h5 class="font-semibold text-amber-800 mb-2">Source Analysis</h5>
+                                                    <p class="text-sm text-amber-700">Peak concentrations at 6-8 AM and 4-6 PM suggest anthropogenic sources, likely from urban runoff, wastewater treatment plants, and industrial discharge patterns. Textile washing contributes 640,000-1,500,000 microfibers per wash cycle.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-6 p-4 bg-red-50 rounded-lg">
+                                            <h5 class="font-semibold text-red-800 mb-2">Health Risk Assessment</h5>
+                                            <ul class="text-sm text-red-700 space-y-1">
+                                                <li>• 98% of particles are <20μm (can penetrate human tissues)</li>
+                                                <li>• 94% are <10μm (highest health risk category)</li>
+                                                <li>• Particles <10μm can enter bloodstream and organs</li>
+                                                <li>• Fibers from textiles are major source in wastewater</li>
+                                                <li>• Fragments dominate at 62.7% of all microplastics</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        document.body.insertAdjacentHTML('beforeend', patternModal);
                     });
                 }
                 

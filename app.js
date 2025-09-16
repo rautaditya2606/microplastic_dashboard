@@ -10,30 +10,52 @@ const sampleData = {
   "location": { "lat": 18.5204, "lng": 73.8567 },
   "sample": { "volume_ml": 10, "flowRate_ml_s": 1.2 },
   "concentration": { 
-    "value": 1200, 
+    "value": 2.76, 
     "confidence": 0.92, 
     "timeseries": [
-      { "t": "10:30", "v": 1100 },
-      { "t": "10:31", "v": 1150 },
-      { "t": "10:32", "v": 1180 },
-      { "t": "10:33", "v": 1200 },
-      { "t": "10:34", "v": 1220 }
+      { "t": "10:30", "v": 2.1 },
+      { "t": "10:31", "v": 2.3 },
+      { "t": "10:32", "v": 2.5 },
+      { "t": "10:33", "v": 2.7 },
+      { "t": "10:34", "v": 2.8 }
     ]
   },
   "size_distribution": [
-    { "min": 10, "max": 20, "count": 5 },
-    { "min": 20, "max": 50, "count": 20 },
-    { "min": 50, "max": 100, "count": 40 },
-    { "min": 100, "max": 500, "count": 15 }
+    { "min": 1, "max": 10, "count": 94 },
+    { "min": 10, "max": 20, "count": 4 },
+    { "min": 20, "max": 50, "count": 1.5 },
+    { "min": 50, "max": 100, "count": 0.4 },
+    { "min": 100, "max": 500, "count": 0.1 }
   ],
   "polymer_probabilities": [
-    { "name": "PE", "prob": 0.62 },
-    { "name": "PP", "prob": 0.18 },
-    { "name": "PET", "prob": 0.12 },
-    { "name": "PS", "prob": 0.08 }
+    { "name": "PE", "prob": 0.67 },
+    { "name": "PP", "prob": 0.72 },
+    { "name": "PET", "prob": 0.44 },
+    { "name": "PS", "prob": 0.15 },
+    { "name": "PVC", "prob": 0.029 }
+  ],
+  "shape_distribution": [
+    { "name": "Fragments", "prob": 0.627 },
+    { "name": "Fibers", "prob": 0.43 },
+    { "name": "Films", "prob": 0.247 },
+    { "name": "Foams", "prob": 0.083 },
+    { "name": "Beads", "prob": 0.034 }
+  ],
+  "ocean_concentrations": [
+    { "name": "Atlantic", "value": 4.98 },
+    { "name": "Pacific", "value": 0.34 },
+    { "name": "Indian", "value": 0.34 },
+    { "name": "Southern", "value": 0.04 },
+    { "name": "Arctic", "value": 0.031 }
   ],
   "images": ["/img/s1_p01.jpg", "/img/s1_p02.jpg", "/img/s1_p03.jpg", "/img/s1_p04.jpg"],
-  "metadata": { "turbidity": 23, "conductivity": 0.2 }
+  "metadata": { 
+    "turbidity": 23, 
+    "conductivity": 0.2,
+    "wastewater_concentration": 4.09,
+    "estuary_concentration": 102,
+    "open_ocean_concentration": 0.1
+  }
 };
 
 // Chart instances storage
